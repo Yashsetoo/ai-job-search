@@ -171,13 +171,9 @@ Or manually: fork on GitHub, then clone your fork.
 > files on the upstream **public** tracker, publishing whatever the issue contains
 > under your GitHub identity, on a repo where you cannot delete it (#389).
 
-> **Before you go further: forks are public.** GitHub cannot make a fork of a public
-> repository private, and `/setup` (section 6) writes your personal data into **tracked**
-> files — pushing those commits to a fork publishes them. If this copy is for your own
-> job search rather than for contributing, prefer a **private repository** with this repo
-> as `upstream`: see section 8, step 1 for the exact commands and why committing your
-> personalization there is still the right move. Everything else in this guide works
-> identically either way.
+> **Forks of the public template are public.** `/setup` writes your personal data
+> to gitignored `.local/`. Check any existing customized files before publishing
+> an older checkout. [Migration steps](#8-pulling-upstream-updates-into-your-fork)
 
 ## 3. Install job search CLI dependencies
 Run these from the repository root.
@@ -222,11 +218,17 @@ Claude will offer three paths:
 
 - **Path A (documents folder):** Add your CV, LinkedIn export, diplomas, references, or past applications under `documents/`. Claude reads and cross-references them before proposing profile updates. This is best when you have several source files.
 - **Path B (single CV import):** Share one CV/resume by mentioning the file with `@` or pasting the text. Claude extracts it and asks follow-up questions for anything missing.
+
+For a one-time job search from a résumé, attach or reference it in the agent chat. Use `/scrape resume @documents/cv/resume.pdf` to request this explicitly.
 - **Path C (interview mode):** Answer structured interview questions section by section.
 
 All three paths produce the same result: fully populated profile files.
 
 ### What gets populated
+
+The personalized files below live at their corresponding paths under `.local/`.
+Commands read the local copy when present. Keep the repository templates
+available as defaults for fresh checkouts.
 
 | File | Content |
 |------|---------|
@@ -234,7 +236,8 @@ All three paths produce the same result: fully populated profile files.
 | `01-candidate-profile.md` | Structured education, experience, skills |
 | `02-behavioral-profile.md` | Behavioral assessment |
 | `04-job-evaluation.md` | Personalized skill match areas and career goals |
-| `05-cv-templates.md` | Profile statement templates for your background |
+| `05-cv-templates.md` | CV profile statements and contact block |
+| `06-cover-letter-templates.md` | Cover letter contact block and signature |
 | `07-interview-prep.md` | STAR examples from your experience |
 | `cv/main_example.tex` | Your LaTeX CV with actual details |
 | `search-queries.md` | Job search queries for `/scrape` |
@@ -309,7 +312,7 @@ Upstream keeps improving the methodology files your fork has personalized, so pl
 
 **Prefer releases over raw `master`.** Tagged [releases](../../releases) are vetted checkpoints, each described in [CHANGELOG.md](CHANGELOG.md). Updating to a tag pulls a stable, documented state instead of whatever `master` happens to be mid-review. Fetch tags with `git fetch upstream --tags` and merge a release (for example `git merge v1.0.0`) when you want stability; pull `master` directly only when you specifically want the latest unreleased changes. The steps below apply either way - substitute the release tag for `upstream/master` where you see it.
 
-1. **Commit your personalization - but know where those commits land.** `/setup` edits CLAUDE.md and the profile skill files in place; those edits are *yours*, and committing them is what lets updates merge cleanly. But a GitHub **fork of this repo is public** - forks of public repositories cannot be made private - so anything you commit *and push to a fork* is visible to anyone. If you want your profile in a remote at all, don't push it to a fork: create a **private** repository, push there, and add this repo as the `upstream` remote (`git remote add upstream https://github.com/MadsLorentzen/ai-job-search.git`) to keep receiving updates. Committing locally without pushing is also fine. The genuinely sensitive files (tracker, salary data, `documents/`, application archives) are gitignored and never enter git either way. An uncommitted working tree is the most common reason `git pull` refuses to merge at all (`Your local changes ... would be overwritten`).
+1. **Keep your candidate files under `.local/`.** For an older checkout, copy each personalized tracked file to its matching local path, such as `CLAUDE.md` → `.local/CLAUDE.md`, before restoring the shared template. Confirm `git ls-files -ci --exclude-standard` prints no paths and review the staged diff for private data. Check any commits that would be published as well. If a prior commit contains private information, publish from a clean history or remove that information from the history before sharing.
 2. **Preview what changed before pulling:**
    ```bash
    git remote add upstream https://github.com/MadsLorentzen/ai-job-search.git   # first time only, if you cloned your own fork

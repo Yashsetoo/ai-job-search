@@ -5,14 +5,18 @@ description: >
   and preparing for interviews. Triggers on keywords like: job posting, job application, CV,
   cover letter, resume, interview prep, job fit, career, application, apply, ansøgning, stilling
 allowed-tools: Read, Glob, Grep, WebFetch, WebSearch, Bash, Edit, Write, AskUserQuestion
-framework_version: 1.3.4
+framework_version: 1.3.6
 ---
 
 # Job Application Assistant
 
 ---
 
+Resolve candidate data and master templates using **Local candidate files** in root `CLAUDE.md`. Follow the main `/apply` command’s placeholder and contact checks when compiling application PDFs.
+
 ## Workflow
+
+For a résumé upload or a request to find jobs from a résumé, use the résumé matching workflow in `.claude/skills/job-scraper/SKILL.md`. Explicit requests to review, import, or tailor the résumé keep their own workflow.
 
 When the user provides a job posting (URL or text), follow this workflow:
 

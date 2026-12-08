@@ -79,13 +79,10 @@ cd ai-job-search
 ```
 
 > [!IMPORTANT]
-> **A fork of this repo is always public** — GitHub does not allow private forks of
-> public repositories — and `/setup` (step 3 below) writes your personal data (name,
-> contact details, employment history, salary expectations) into **tracked** files.
-> If this copy is for your own job search rather than for contributing changes back,
-> use a **private repository** with this repo as `upstream` instead — the two-minute
-> recipe is in [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork),
-> and every update workflow works identically. Fork only to contribute.
+> Forks of the public template are public. `/setup` writes your personal data under
+> gitignored `.local/`. Keep source documents in the ignored subfolders under
+> `documents/`. For an older personalized checkout, migrate your profile before
+> sharing the repository. [Migration steps](SETUP.md#8-pulling-upstream-updates-into-your-fork)
 
 ### 2. Install job search tools
 
@@ -109,6 +106,10 @@ done
 ```
 
 For `linkedin-search` and `freehire-search` the install is optional: both have zero runtime dependencies and run with plain `bun`; `bun install` only pulls TypeScript dev types.
+
+### Find jobs from a résumé
+
+Attach a résumé in the agent chat, paste its text, or reference a local file with `/scrape resume @documents/cv/resume.pdf`. The assistant searches for roles based on your skills and experience and explains the fit for each shortlist entry. Add a location or role preference to guide the search. The résumé stays out of portal requests and your saved workspace profile.
 
 ### 3. Set up your profile
 
@@ -261,6 +262,9 @@ All claims in the CV and cover letter are verified against your actual profile. 
 ## Customization
 
 ### Which files to edit manually
+
+For candidate-specific edits, use the paths below under `.local/`. See the
+resolution rules in [CLAUDE.md](CLAUDE.md#local-candidate-files).
 
 If you prefer editing files directly instead of using `/setup`:
 

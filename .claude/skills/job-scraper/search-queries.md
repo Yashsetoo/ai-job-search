@@ -88,3 +88,15 @@ Only include jobs posted within the last 14 days, or with an application deadlin
 
 If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
 - "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
+
+## Worked example: DevOps, cloud, and SRE in India
+
+Use this pattern when setting up an India search. Copy the relevant role and location terms into your local query file before running it.
+
+| Search | Example role terms |
+|---|---|
+| DevOps and CI/CD | DevOps Engineer, CI/CD Engineer, Build and Release Engineer |
+| Cloud infrastructure | Azure Cloud Engineer, AWS Cloud Engineer, Cloud Infrastructure Engineer |
+| Reliability and platform | Site Reliability Engineer, Platform Engineer, Kubernetes Engineer |
+
+Run Pune, Mumbai, Bengaluru, and Remote India as separate searches. Check that each remote posting accepts India-based candidates. For hybrid postings, record the office location and attendance requirement. When a portal lacks these filters, verify them in the posting before scoring.

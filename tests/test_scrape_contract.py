@@ -152,5 +152,23 @@ class SeenJobsDedupContinuityTests(unittest.TestCase):
         self.assertRegex(text, r"matched by URL or\s+company\+title")
 
 
+
+class ResumeMatchingContractTests(unittest.TestCase):
+    def setUp(self):
+        self.spec = SCRAPER_SKILL.read_text(encoding="utf-8")
+        self.intake = self.spec.split("### Step 0a:", 1)[1].split("### Step 0:", 1)[0]
+
+    def test_uploads_route_to_search_without_onboarding(self):
+        self.assertIn("including an upload with no separate instruction", self.spec)
+        self.assertIn("in place of the saved profile and query file", self.intake)
+        self.assertIn("Go directly to Step 1", self.intake)
+        self.assertIn("Use the résumé-derived queries and market", self.spec)
+
+    def test_resume_match_keeps_private_data_out_of_requests_and_saved_state(self):
+        self.assertIn("and the document itself out of those requests", self.intake)
+        self.assertIn("out of the saved profile, tracker, and seen-job history", self.intake)
+        self.assertIn("skip Steps 4–4.75 and Step 6", self.intake)
+        self.assertIn("For every candidate in saved-profile mode:", self.spec)
+
 if __name__ == "__main__":
     unittest.main()

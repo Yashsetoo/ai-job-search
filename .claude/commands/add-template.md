@@ -1,5 +1,7 @@
 # /add-template - Register a Custom CV or Cover Letter Template
 
+Read and update active-template settings under `.local/` using **Local candidate files** in `CLAUDE.md`. Store a registered template that includes personal details under `.local/templates/`, and use that path in its managed block. Discover registered templates in both template directories.
+
 You are helping the user register their own CV or cover letter template with the AI Job Search framework — LaTeX, Typst, or any other toolchain that compiles to PDF from the command line. The framework ships with moderncv (banking style) for CVs and a custom `cover.cls` for cover letters. This command lets the user swap in their own template: store the template files, capture usage instructions (source extension, compile command, fonts, style rules, page limits), verify the template compiles, and wire it into the `/apply` workflow so every future application uses it.
 
 `$ARGUMENTS` may contain a subcommand, a file path, or nothing.
@@ -17,7 +19,7 @@ Follow these steps **in order**.
 
 ### List Mode
 
-Use Glob with `templates/**/TEMPLATE.md` to find registered templates. For each, read the manifest and print a table:
+Find manifests under both `templates/**/TEMPLATE.md` and `.local/templates/**/TEMPLATE.md`. For each, read the manifest and print a table:
 
 ```
 ## Registered Templates
@@ -34,7 +36,7 @@ A template is **active** if `05-cv-templates.md` (CV) or `06-cover-letter-templa
 If `$ARGUMENTS` contains `--use <name>`:
 
 1. If `<name>` is `default`, skip template resolution and continue to Step 5 with `default` as the activation target.
-2. Use Glob with `templates/**/TEMPLATE.md` and find manifests whose parent folder name exactly matches `<name>`.
+2. Search both template roots for manifests whose parent folder name exactly matches `<name>`.
 3. If no manifest matches, stop and say the template is not registered. Suggest `/add-template --list` to see available names.
 4. If more than one manifest matches, stop and list the matching manifest paths. Ask the user to rename one of the templates; activation must be unambiguous.
 5. Read the matching `TEMPLATE.md` and extract:
@@ -72,7 +74,7 @@ Interview the user for the metadata that `/apply` needs to use the template corr
 
 Collect:
 
-1. **Name** - short kebab-case identifier (e.g. `awesome-cv`, `classic-serif`). Must not collide with an existing folder in `templates/`.
+1. **Name** - short kebab-case identifier (e.g. `awesome-cv`, `classic-serif`). Choose a name unique across both template roots.
 2. **Source extension** - the main file's extension (`.tex`, `.typ`, ...), inferred from the provided source file.
 3. **Compile command** - the full command `/apply` and Step 4's test compile will run, using `<file>` (no extension) as the placeholder for the output basename:
    - **`.tex` source**: infer the engine the same way as before - if the source uses `fontspec` or loads font files by path, it requires `xelatex` or `lualatex`; tell the user this rather than letting them pick `pdflatex`. Render as `rm -f <file>.pdf && mkdir -p build && lualatex -interaction=nonstopmode -output-directory=build <file>.tex && mv build/<file>.pdf ./` (or the appropriate engine).
@@ -95,6 +97,8 @@ Create the template folder:
 
 - CV: `templates/cv/<name>/`
 - Cover letter: `templates/cover_letters/<name>/`
+
+For a template containing candidate-specific details, place that same directory under `.local/`. Use the resulting path consistently for the compile test, managed block, and confirmation.
 
 Write into it:
 

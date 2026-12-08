@@ -60,6 +60,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/security_guards.py
+      - name: Reject tracked files that match local ignore rules
+        shell: bash
+        run: |
+          tracked_ignored=$(git ls-files -ci --exclude-standard)
+          if [ -n "$tracked_ignored" ]; then
+            echo "::error::Remove ignored files from the Git index before publishing"
+            exit 1
+          fi
 
   python-tests:
     name: Python tool tests (Python ${{ matrix.python-version }})

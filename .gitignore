@@ -118,3 +118,7 @@ company_research/*.json
 
 # Brainstorm mockups (superpowers visual companion) - never ship
 .superpowers/
+
+# Private candidate inputs and local workflow settings
+/.local/
+/.claude/settings.local.json

@@ -1,7 +1,6 @@
 # Job Application Assistant for [YOUR_NAME]
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+<!-- /setup fills the candidate profile in .local/CLAUDE.md. -->
 
 ## Role
 This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
@@ -11,9 +10,20 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 4. **Interview preparation** - Prepare answers, questions, and talking points for interviews
 5. **Career strategy** - Advise on positioning and personal branding
 
+## Local candidate files
+
+Personalize this workspace under the gitignored `.local/` directory. Resolve these inputs relative to the repository root:
+
+- For `CLAUDE.md`, `cv/main_example.tex`, `cover_letters/cover_example.tex`, and `.claude/skills/job-scraper/search-queries.md`, prefer the same path under `.local/` when it exists.
+- Under `.claude/skills/job-application-assistant/`, resolve numbered guidance files the same way. For example, read `.local/.claude/skills/job-application-assistant/01-candidate-profile.md` when present. Read it explicitly in a fresh context, including reviewer prompts. Continue to use the tracked command and skill definitions.
+- For candidate-specific edits, write to the `.local/` path. If you need to edit a tracked starting template, copy it to the corresponding local path first. Keep optional personal details such as salary expectations out of tracked files. Existing private working copies can migrate a customized file by copying it to its matching local path before restoring the tracked template.
+- Keep original documents under the categorized folders in `documents/`. Application outputs keep their usual ignored paths.
+
+In workflow instructions below, short names such as `01-candidate-profile.md` and `CLAUDE.md` refer to the resolved inputs. The root `CLAUDE.md` contains these shared instructions and a starter profile. Read only the candidate content from its local counterpart.
+
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
+<!-- Fill this starter profile in your local copy. -->
 
 ### Identity
 - **Name:** [YOUR_NAME]

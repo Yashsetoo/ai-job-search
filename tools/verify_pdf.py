@@ -19,6 +19,15 @@ import unicodedata
 from pathlib import Path
 
 
+TEMPLATE_PLACEHOLDER = re.compile(
+    r"\[\s*(?:[A-Z]+(?:\s*_\s*[A-Z0-9]+)+|First(?:\s+Last)?|Last|Company|Role|Job\s+Title|"
+    r"(?i:Your)(?:[ .][^\]]+)|Target\s+(?:Role|Company)[^\]]*|Company\s+Focus[^\]]*|"
+    r"Hiring\s+Manager\s*/\s*Team|Name\s*/\s*Team|\+XX\s+X+|"
+    r"YYYY\s*-\s*(?:YYYY|Present)|Skill\s+Category\s+\d+|"
+    r"(?:Concrete\s+)?Achievement[^\]]*|(?:Opening|Body|Connection|Personal\s+fit)\s+paragraph[^\]]*)\s*\]"
+)
+
+
 class VerificationError(Exception):
     """Raised when a generated PDF does not satisfy its checks."""
 
@@ -120,7 +129,9 @@ def extract_text_layer(pdf_path):
     return text, pages, "pdftotext"
 
 
-def verify_pdf(pdf_path, expected_pages=None, min_chars=1, required_text=(), dump_text=None):
+def verify_pdf(
+    pdf_path, expected_pages=None, min_chars=1, required_text=(), dump_text=None, *, no_placeholders=False
+):
     pdf_path = Path(pdf_path)
     if not pdf_path.is_file():
         raise VerificationError(f"PDF does not exist: {pdf_path}")
@@ -152,6 +163,9 @@ def verify_pdf(pdf_path, expected_pages=None, min_chars=1, required_text=(), dum
             f"text layer has {len(normalized)} character(s); expected at least {min_chars} "
             f"(extractor: {extractor})"
         )
+
+    if no_placeholders and (match := TEMPLATE_PLACEHOLDER.search(normalized)):
+        raise VerificationError(f"unresolved template placeholder {match.group()!r} (extractor: {extractor})")
 
     for required in required_text:
         if normalize_text(required) not in normalized:
@@ -188,6 +202,7 @@ def build_parser():
         type=Path,
         help="write the extracted text layer to this path (UTF-8)",
     )
+    parser.add_argument("--no-placeholders", action="store_true", help="reject common unresolved template fields")
     return parser
 
 
@@ -214,6 +229,7 @@ def main(argv=None):
             args.min_chars,
             args.contains,
             dump_text=args.dump_text,
+            no_placeholders=args.no_placeholders,
         )
     except VerificationError as exc:
         print(f"Error: {args.pdf}: {exc}", file=sys.stderr)

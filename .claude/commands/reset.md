@@ -1,5 +1,7 @@
 # /reset - Reset Candidate Profile Data
 
+Resolve numbered guidance and search files using **Local candidate files** in `CLAUDE.md`. Profile reset operates on their local copies. Treat an absent local copy backed by a blank template as already empty. If handling an older personalized checkout, identify the actual file and show it before confirmation.
+
 You are resetting parts of the job search framework back to a blank state so the user can start fresh with `/setup`.
 
 **This command is destructive.** Nothing is deleted until the user explicitly confirms. Follow these steps exactly in order.

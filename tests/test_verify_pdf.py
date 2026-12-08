@@ -14,6 +14,35 @@ from tools.verify_pdf import (
 )
 
 
+class TemplatePlaceholderTests(unittest.TestCase):
+    def test_check_is_opt_in_and_rejects_common_unfilled_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pdf = Path(directory) / "example.pdf"
+            pdf.touch()
+            placeholders = (
+                "Dear [Hiring Manager / Team]",
+                "[YOUR_EMAIL]",
+                "[your.email@example.com]",
+                "[Target Role, e.g., Engineer]",
+                "[+XX XXXXXXXXXX]",
+                "[Opening paragraph: name the role]",
+            )
+            for text in placeholders:
+                with self.subTest(text=text), patch(
+                    "tools.verify_pdf.extract_text_layer", return_value=(text, 1, "fixture")
+                ):
+                    verify_pdf(pdf)
+                    with self.assertRaisesRegex(VerificationError, "unresolved template placeholder"):
+                        verify_pdf(pdf, no_placeholders=True)
+
+    def test_check_allows_bracketed_technology_names(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pdf = Path(directory) / "example.pdf"
+            pdf.touch()
+            with patch("tools.verify_pdf.extract_text_layer", return_value=("Platform engineer [AWS]", 1, "fixture")):
+                verify_pdf(pdf, no_placeholders=True)
+
+
 class ParsePageCountTests(unittest.TestCase):
     def test_parses_pdfinfo_page_count(self):
         self.assertEqual(parse_page_count("Title: Example\nPages:          2\n"), 2)

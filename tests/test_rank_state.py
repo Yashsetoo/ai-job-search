@@ -296,6 +296,27 @@ class Apply(RankStateCase):
         self.assertEqual(self.read_state()["a"]["status"], "expired")
         self.assertEqual([r["key"] for r in out["expired"]], ["a"])
 
+    def test_apply_expires_past_deadlines_from_fresh_or_stored_dates(self):
+        self.write_state({
+            "fresh": entry(deadline="2026-10-01"),
+            "stored": entry(deadline="2026-09-02"),
+            "today": entry(deadline="2026-09-03"),
+        })
+        scores = dict.fromkeys(("technical", "experience", "behavioral", "career"), 90)
+        out = self.run_tool("apply", "--results", self.results([
+            {"key": "fresh", "scores": scores, "deadline": "2026-09-02"},
+            {"key": "stored", "scores": scores, "deadline": "ASAP"},
+            {"key": "today", "scores": scores},
+        ]))
+        self.assertEqual([row["key"] for row in out["expired"]], ["fresh", "stored"])
+        row, = out["ranked"]
+        self.assertEqual(row["key"], "today")
+        self.assertTrue(row["urgent"])
+        self.assertEqual(row["location_verdict"], "FLAG")
+        self.assertEqual(row["language_gate"], "FLAG")
+        self.assertEqual(self.read_state()["fresh"]["deadline"], "2026-09-02")
+        self.assertEqual(self.read_state()["stored"]["status"], "expired")
+
     def test_null_deadline_does_not_erase_a_stored_one(self):
         """Absence is not a correction: a fetch that degraded to a listing page
         returns no deadline, and blanking the stored date would also put the

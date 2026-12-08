@@ -270,21 +270,37 @@ def cmd_apply(args) -> int:
 
     rows, expired, errors = [], [], []
     for result in results:
-        key = result.get("key")
+        if not isinstance(result, dict) or not isinstance(result.get("key"), str):
+            errors.append({"error": "scoring result must be an object with a string key"})
+            continue
+        key = result["key"]
         entry = seen.get(key)
         if entry is None:
             errors.append({"key": key, "error": "no such key in seen_jobs.json"})
             continue
 
-        if result.get("status") == "expired":
+        fresh_deadline = parse_iso(result.get("deadline"))
+        parsed = fresh_deadline or parse_iso(entry.get("deadline"))
+        if result.get("status") == "expired" or (parsed is not None and parsed < today):
+            if fresh_deadline is not None:
+                entry["deadline"] = fresh_deadline.isoformat()
             entry["status"] = "expired"
             expired.append(
-                {"key": key, "title": entry.get("title"), "company": entry.get("company"), "url": entry.get("url")}
+                {
+                    "key": key,
+                    "title": entry.get("title"),
+                    "company": entry.get("company"),
+                    "url": entry.get("url"),
+                    "deadline": entry.get("deadline"),
+                }
             )
             continue
 
         try:
-            score = overall_score(result.get("scores") or {})
+            scores = result.get("scores")
+            if not isinstance(scores, dict):
+                raise ValueError("scores must be an object")
+            score = overall_score(scores)
         except ValueError as exc:
             errors.append({"key": key, "error": str(exc)})
             continue
@@ -296,23 +312,24 @@ def cmd_apply(args) -> int:
         entry["rank_score"] = score
         entry["rank_verdict"] = band(score)
         entry["rank_date"] = today.isoformat()
-        entry["location_verdict"] = result.get("location_verdict") or legacy or "PASS"
-        entry["language_gate"] = result.get("language_gate") or "PASS"
+        location = result.get("location_verdict") or legacy
+        language = result.get("language_gate")
+        entry["location_verdict"] = location if location in ("PASS", "FAIL", "FLAG") else "FLAG"
+        entry["language_gate"] = language if language in ("PASS", "FAIL", "FLAG") else "FLAG"
         if entry["language_gate"] == "PASS":
             entry.pop("language_note", None)
         else:
-            entry["language_note"] = result.get("language_note")
+            entry["language_note"] = result.get("language_note") or "Language requirement needs review."
         # Absence is not a correction: a fetch that degraded to a listing page
         # returns no deadline, and blanking a stored one would erase a real
         # date and make the entry immortal to rule 6's sweep.
-        if result.get("deadline"):
-            entry["deadline"] = result["deadline"]
+        if fresh_deadline is not None:
+            entry["deadline"] = fresh_deadline.isoformat()
         for field in ("strengths", "gaps"):
             value = result.get(field)
             if isinstance(value, list):
                 entry[field] = [str(b) for b in value][:3]
 
-        parsed = parse_iso(entry.get("deadline"))
         rows.append(
             {
                 "key": key,
