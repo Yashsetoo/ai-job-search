@@ -84,6 +84,8 @@ cd ai-job-search
 > `documents/`. For an older personalized checkout, migrate your profile before
 > sharing the repository. [Migration steps](SETUP.md#8-pulling-upstream-updates-into-your-fork)
 
+Running the project on your own server? Start with a fresh clone and run `/setup` for your own profile. [Self-hosting setup](SETUP.md#running-on-your-own-server)
+
 ### 2. Install job search tools
 
 PowerShell:

@@ -218,11 +218,15 @@ Claude will offer three paths:
 
 - **Path A (documents folder):** Add your CV, LinkedIn export, diplomas, references, or past applications under `documents/`. Claude reads and cross-references them before proposing profile updates. This is best when you have several source files.
 - **Path B (single CV import):** Share one CV/resume by mentioning the file with `@` or pasting the text. Claude extracts it and asks follow-up questions for anything missing.
-
-For a one-time job search from a résumé, attach or reference it in the agent chat. Use `/scrape resume @documents/cv/resume.pdf` to request this explicitly.
 - **Path C (interview mode):** Answer structured interview questions section by section.
 
-All three paths produce the same result: fully populated profile files.
+All three paths use your own details. For application drafts, confirm the name and email you want employers to see. Phone and profile links are optional. The assistant can search for jobs from your résumé and location before you provide contact details. Attach or reference the file in chat, or use `/scrape resume @documents/cv/resume.pdf`.
+
+### Running on your own server
+
+Start with a fresh Git clone of the repository on your server, such as an AWS EC2 instance. Install the prerequisites, open the repository in your agent runtime, and run `/setup` with your own details. A fresh clone ships example placeholders. The populated profile, documents, and application history stay in Git-ignored paths in that checkout. To deploy from an existing working folder, transfer a Git archive of the committed files so ignored profiles and résumés stay behind.
+
+The workflow runs inside the agent session. For several candidates on one server, give each candidate a separate OS account and clone so their profiles, files, and agent credentials have separate storage. Users authenticate to the agent with their own account. Gmail and Notion are optional integrations that each user connects separately.
 
 ### What gets populated
 

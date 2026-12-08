@@ -1,6 +1,6 @@
 # /apply - Drafter-Reviewer Job Application Workflow
 
-Resolve profile, numbered guidance, and master template inputs using **Local candidate files** in `CLAUDE.md`. Pass the resolved paths to the reviewer and write candidate-specific updates through the same mapping. Before generating application files, confirm the profile supplies the candidate’s identity and the contact details the selected templates need. Ask for any missing required details.
+Resolve profile, numbered guidance, and master template inputs using **Local candidate files** in `CLAUDE.md`. Pass the resolved paths to the reviewer and write candidate-specific updates through the same mapping. Before generating application files, verify the current candidate's name and contact email from their confirmed local profile or details they supplied for this application. Ask for missing or conflicting values before drafting. Use those details for both documents and omit optional contact fields the candidate skipped.
 
 You are orchestrating a two-agent job application workflow. The job posting is provided below as `$ARGUMENTS` (either a URL or pasted text).
 
@@ -88,7 +88,7 @@ Read only the reference files you do not yet have:
 
 **Resolve the active template (do this once, reuse everywhere below):** if `05-cv-templates.md` or `06-cover-letter-templates.md` opens with an `ACTIVE-TEMPLATE` managed block (inserted by `/add-template`), read its declared **source extension** and **compile command** — these override the stock `.tex`/lualatex (CV) and `.tex`/xelatex (cover letter) defaults for the rest of this workflow. Call these `<CV_EXT>`/`<CV_COMPILE>` and `<COVER_EXT>`/`<COVER_COMPILE>`; where no block is present, they default to `.tex`, the stock lualatex command, and the stock xelatex command respectively. Every `.tex` reference below is really `<CV_EXT>` or `<COVER_EXT>` — stock behavior is unchanged, this only matters when a custom template is active.
 
-When a local master CV or cover letter is present and no custom template is active for that document, use the local master as the structural reference and retain its verified contact block. Replace all job-specific placeholders in each draft.
+When a local master CV or cover letter is present and no custom template is active for that document, use the local master as the structural reference and use the candidate's verified contact details in its contact block. Replace all job-specific placeholders in each draft.
 
 Also read the most recent existing CV and cover letter files for concrete structural reference (one of each is enough):
 - Read any existing `cv/main_*<CV_EXT>` file as a structural reference
@@ -314,7 +314,7 @@ cd cv && pdftotext -layout -enc UTF-8 main_<company>_<role>.pdf main_<company>_<
 **2. Parseability checks** on the extracted text:
 
 - [ ] **Text extracted at all**, with no garbage runs: no `(cid:NNN)` markers, no `�` replacement characters, no stretches of missing text that are visible in the PDF
-- [ ] **Email and phone survive as literal text.** Icon fonts extract as glyph names (the stock template's contact line extracts as `MOBILE-ALT [+XX ...] • Envelope [your.email@...]`) — that noise is harmless, but the actual address and digits must be present. A contact detail carried only by an icon or a hyperlink target (like the `LinkedIn` link text) is invisible to an ATS; the email must be printed as text.
+- [ ] **The email and any phone number included survive as literal text.** Icon fonts extract as glyph names (the stock template's contact line extracts as `MOBILE-ALT [+XX ...] • Envelope [your.email@...]`) — that noise is harmless, but the confirmed email address and any included phone digits must be present. A contact detail carried only by an icon or a hyperlink target (like the `LinkedIn` link text) is invisible to an ATS; the email must be printed as text.
 - [ ] **Reading order matches the visual order** — section headings appear in the same sequence as on the page, and lines from different sections are not interleaved. The stock banking template is single-column and safe; custom templates registered via `/add-template` with sidebars or multi-column layouts are where this breaks.
 - [ ] **Dates recognizable** — each role and degree has its years present in the extraction.
 

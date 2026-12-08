@@ -254,7 +254,7 @@ Walk through each section conversationally. Ask questions naturally, not as a fo
 Ask about:
 - Full name
 - Location (city, country)
-- Phone, email, LinkedIn, GitHub
+- Contact email for applications. Ask whether they want to include a phone number, LinkedIn, or GitHub.
 - What languages they work in professionally, and roughly what level in each (native, fluent, conversational, a CEFR letter like B2 - whatever's natural for them to describe, doesn't need to be precise). Worth explaining why: a posting requiring a language they don't list at all gets auto-excluded later by the Language Gate, while one asking for a higher level in a language they do list gets flagged for their own judgment instead of silently passed or rejected - so it's worth being honest here rather than optimistic.
 - Current employment status
 - Family/commute constraints (if any)
@@ -337,11 +337,17 @@ This proactive suggestion step helps users discover career paths they might not 
 
 Once data collection is complete, generate or finish populating the following files. For Path A, preserve the material written in Step A7 and fill any remaining required fields below. In particular, finish the evaluation criteria and verify both contact blocks.
 
+### Confirm the candidate's details
+
+In every full setup path, use identity and contact information supplied by the current user or extracted from their own documents. For a résumé or documents import, confirm the name and contact email to use on applications. Ask for either if it is missing, a placeholder, or inconsistent across sources. For `/setup --section identity`, confirm any changed contact fields the same way. Use a verified contact email on both documents. Omit phone and profile links from the rendered contact blocks when the user leaves them blank.
+
+For job matching, use the candidate's relevant experience, target roles, and search market. Ask for those details only when the existing profile, supplied documents, and current answers leave them unclear. A candidate who skips application contact details can still finish setting up search. Record that their application contact details are pending and explain that `/apply` will ask for them before drafting.
+
 ### 1. Update `CLAUDE.md`
 Replace all `[PLACEHOLDER]` tokens with the user's actual information. Keep the structure, workflow, and verification checklist intact.
 
-### 2. Populate `01-candidate-profile.md` *(Path B and C; skip if Path A populated it)*
-Write the full candidate profile with structured sections: Identity (including Languages, with levels), Education, Professional Experience, Independent Projects, Technical Skills, Publications, Awards, References.
+### 2. Populate `01-candidate-profile.md`
+Synchronize any confirmed contact updates to the resolved local profile, including when Path A supplied the existing profile. When creating a profile, use structured sections: Identity (including Languages, with levels), Education, Professional Experience, Independent Projects, Technical Skills, Publications, Awards, References.
 
 ### 3. Populate `02-behavioral-profile.md` *(Path B and C; skip if Path A populated it)*
 Write the behavioral profile based on assessment results or synthesized answers.
@@ -355,16 +361,16 @@ Replace skill match areas with the user's actual skills:
 Update career goals, motivation filters, and location and logistics rules with their actual preferences. Preserve calibration from past applications and the scoring weights.
 
 ### 5. Update `05-cv-templates.md` *(all paths)*
-Add role-specific profile statement templates based on their background, and personalise the contact block inside the file's LaTeX template: replace `[FIRST_NAME]`, `[LAST_NAME]`, `[YOUR_ADDRESS]`, `[YOUR_PHONE]`, `[YOUR_EMAIL]`, `[YOUR_LINKEDIN_URL]` and `[YOUR_GITHUB_URL]` (and `[YOUR_NAME]` in the PDF title) with their actual details. Check this block whichever path ran - Path A extracts profile statements from documents, not the contact block. `/apply` uses this contact block with the stock layout.
+Add role-specific profile statement templates based on their background, and personalise the contact block inside the file's LaTeX template: replace `[FIRST_NAME]`, `[LAST_NAME]`, `[YOUR_ADDRESS]`, `[YOUR_PHONE]`, `[YOUR_EMAIL]`, `[YOUR_LINKEDIN_URL]` and `[YOUR_GITHUB_URL]` (and `[YOUR_NAME]` in the PDF title) with confirmed details. Omit contact lines for optional fields the candidate skipped. Check this block whichever path ran - Path A extracts profile statements from documents, not the contact block. `/apply` uses this contact block with the stock layout.
 
 ### 6. Update `06-cover-letter-templates.md` *(all paths - Path A does not fill this block)*
-Personalise the contact line and the signature inside the file's LaTeX template: replace `[YOUR_NAME]`, `[YOUR_EMAIL]`, `[YOUR_PHONE]` and `[YOUR_LINKEDIN_URL]` in the `\namesection{}` line, and `[YOUR_NAME]` in `\signature{}`. Path A merges only structural patterns (openings, bullets, closings) into this file, never the contact block. `/apply` uses this contact block with the stock layout.
+Personalise the contact line and the signature inside the file's LaTeX template: replace `[YOUR_NAME]`, `[YOUR_EMAIL]`, `[YOUR_PHONE]` and `[YOUR_LINKEDIN_URL]` in the `\namesection{}` line, and `[YOUR_NAME]` in `\signature{}`. Omit optional contact fields the candidate skipped, including their separators. Path A merges only structural patterns (openings, bullets, closings) into this file, never the contact block. `/apply` uses this contact block with the stock layout.
 
 ### 7. Update `07-interview-prep.md` *(Path B and C; skip if Path A populated it)*
 Create STAR examples from their actual experience (at least 3-4 examples). Path A leaves STAR stubs under "## STAR Candidates (Complete Manually)" rather than full examples; if any stubs are present, mention them in Step 4 so the user knows to flesh them out.
 
 ### 8. Update `cv/main_example.tex`
-Replace placeholder personal data with their actual name, contact info, and add their education and most recent experience entries.
+Fill in confirmed name and contact details, education, and recent experience in the local master CV. If a local master cover letter already exists, synchronize its contact block and signature with the same confirmed details.
 
 ### 9. Generate `.claude/skills/job-scraper/search-queries.md`
 Replace all placeholder tokens in the search queries file with the user's actual information from Section 9 (or the equivalent follow-up questions in Path A's Step A7):
@@ -382,7 +388,7 @@ Replace all placeholder tokens in the search queries file with the user's actual
 
 ## Step 4: Confirm & Next Steps
 
-Present a summary:
+Present a summary. If the candidate skipped their name or contact email, describe which search features are ready and state that application contact details are pending.
 
 > **Setup complete!** Here's what was generated:
 >

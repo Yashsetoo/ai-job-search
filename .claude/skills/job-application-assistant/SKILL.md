@@ -5,14 +5,14 @@ description: >
   and preparing for interviews. Triggers on keywords like: job posting, job application, CV,
   cover letter, resume, interview prep, job fit, career, application, apply, ansøgning, stilling
 allowed-tools: Read, Glob, Grep, WebFetch, WebSearch, Bash, Edit, Write, AskUserQuestion
-framework_version: 1.3.6
+framework_version: 1.3.7
 ---
 
 # Job Application Assistant
 
 ---
 
-Resolve candidate data and master templates using **Local candidate files** in root `CLAUDE.md`. Follow the main `/apply` command’s placeholder and contact checks when compiling application PDFs.
+Resolve candidate data and master templates using **Local candidate files** in root `CLAUDE.md`. Before drafting, follow the main `/apply` command's checks for the current candidate's name and contact email. Apply its placeholder checks when compiling the PDFs.
 
 ## Workflow
 

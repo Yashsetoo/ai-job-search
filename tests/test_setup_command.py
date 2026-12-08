@@ -52,6 +52,13 @@ class SetupStep3ContactBlocks(unittest.TestCase):
         self.assertEqual(len(matches), 1, f"expected exactly one Step 3 substep for {filename}, got {len(matches)}")
         return matches[0]
 
+    def test_contact_confirmation_applies_to_all_full_setup_paths(self):
+        confirmation = self.substeps["Confirm the candidate's details"]
+        self.assertIn("In every full setup path", confirmation)
+        self.assertIn("confirm the name and contact email", confirmation)
+        self.assertIn("missing, a placeholder, or inconsistent", confirmation)
+        self.assertIn("can still finish setting up search", confirmation)
+
     def test_cv_templates_substep_fills_the_contact_block(self):
         body = self._substep_for("05-cv-templates.md")
         self.assertIn("contact", body.lower())
